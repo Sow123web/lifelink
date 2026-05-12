@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Citizens</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Registered Citizens</h1>
+
+    {% for citizen in citizens %}
+
+    <div style="
+        border:1px solid #ccc;
+        padding:20px;
+        margin-bottom:20px;
+        border-radius:10px;
+    ">
+
+        <img
+        src="{{ url_for('static',
+        filename='uploads/' + citizen.face_image) }}"
+        width="120">
+
+        <h3>{{ citizen.fullname }}</h3>
+
+        <p><b>Age:</b> {{ citizen.age }}</p>
+
+        <p><b>Gender:</b> {{ citizen.gender }}</p>
+
+        <p><b>Blood Group:</b> {{ citizen.blood_group }}</p>
+
+        <p><b>Diseases:</b> {{ citizen.diseases }}</p>
+
+        <p><b>Emergency Contact:</b>
+        {{ citizen.emergency_contact }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
